@@ -1,0 +1,19 @@
+# Tested with Python 3.14 on Linux, with the CPU versions of torch and torchvision.
+
+# Classification of a file (work_tools/evaluation/predict_code/predict_code_dn121.py)
+numpy==2.5.5
+pillow==13.0.0
+torch==2.16.0
+torchvision==0.29.2
+tqdm==4.70.2
+
+# Training, evaluation and statistics
+matplotlib==3.11.2
+pandas==3.1.2
+scikit-learn==1.10.0
+seaborn==0.13.2
+timm==1.0.32         # only main_vitl_best.py
+
+# Creation of the dataset
+datasets==5.2.0      # only CodeNetDBfetch.py
+openai==3.76.1       # only codenet_ai_codes_generation, which runs on Windows (it imports winsound)
