@@ -58,6 +58,8 @@ class CodeToImageTests(unittest.TestCase):
             with self.subTest(size=size):
                 path, _ = self.write(size)
                 self.assertEqual(process_single_code((path, 2, self.folder, set()))["width"], width)
+                # The prediction script calls code_to_image without a width.
+                self.assertEqual(code_to_image(path)["image"].width, width)
 
 
 if __name__ == "__main__":

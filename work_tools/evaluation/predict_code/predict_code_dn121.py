@@ -1,4 +1,3 @@
-from ctypes import ArgumentError
 import torch
 from torchvision import transforms
 from PIL import Image
@@ -10,10 +9,11 @@ from transformCodeToImage import code_to_image
 """
 This script loads a trained and specified model, intakes the image and outputs a model's prediction.
 It is designed to work with a binary classification model (e.g., human vs. ai).
+The image gets the same width as in training, which depends on the size of the file.
 Probability of 0 represents human prediction, and 1 represents AI.
 
 Usage (in console):
-python predict_image.py <model.pth> <code.java>
+python predict_code_dn121.py <model.pth> <code.java>
 """
 
 
@@ -40,8 +40,8 @@ def predict_code(model, device, code_path):
     dic = code_to_image(code_path)
 
     if dic["state"] == "bad":
-        raise ArgumentError(
-            "The height is too low for the image to be evaluated. The file must be at least 192B in size."
+        raise ValueError(
+            "The height is too low for the image to be evaluated. The file must be larger than 192 bytes."
         )
 
     input_tensor = preprocess_image(dic["image"]).to(device)
@@ -60,9 +60,8 @@ def main(model_path, code_path):
 
 
 if __name__ == "__main__":
-    # Usage: python predict_single_image.py model.pth image.jpg
     model_path = sys.argv[1]
     code_path = sys.argv[2]
     pred, prob = main(model_path, code_path=code_path)
     print(f"Prediction: {pred} (probability: {prob:.4f})")
-    print(f"(0 - Human, 1 - AI)")
+    print("(0 - Human, 1 - AI)")

@@ -72,9 +72,19 @@ def get_origin(filename):
         return "unknown"
 
 
-def code_to_image(filename, border=2, width=32):
+def width_for(size):
+    """Image width for a file of this many bytes. Training and prediction must use the same one."""
+    for width, value in boundaries.items():
+        if value["low"] <= size < value["high"]:
+            return width
+
+
+def code_to_image(filename, border=2, width=None):
+    """Turns the bytes of a file into an image. The width follows from the file size unless it is given."""
     with open(filename, "rb") as file:
         binary_data = file.read()
+    if width is None:
+        width = width_for(len(binary_data))
     data = np.frombuffer(binary_data, dtype=np.uint8)
     row_size = width * 3
     height = int(np.ceil(len(data) / row_size))
@@ -126,14 +136,7 @@ def process_single_code(args):
     if filename in processed_set:
         return None
 
-    size = os.path.getsize(filename)
-    width = 32
-
-    for key, value in boundaries.items():
-        if value["low"] <= size < value["high"]:
-            width = key
-            break
-
+    width = width_for(os.path.getsize(filename))
     img_info = code_to_image(filename, border=border_height, width=width)
     state = img_info["state"]
     base_name = img_info["filename"]
