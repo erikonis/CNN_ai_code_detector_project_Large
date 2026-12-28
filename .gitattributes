@@ -1,1 +1,8 @@
 *.pth filter=lfs diff=lfs merge=lfs -text
+
+# Data and results are not counted in the language statistics of GitHub.
+work_tools/code_extraction/codenet_ai_codes_generation/CodeNet[[:space:]]Questions/** linguist-vendored
+work_tools/evaluation/Timing[[:space:]]evaluation/samples/** linguist-vendored
+work_tools/evaluation/duplicate_detection/** linguist-generated
+work_tools/evaluation/model_evaluation/test_sets/** linguist-generated
+results/** linguist-generated
