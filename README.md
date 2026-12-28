@@ -9,6 +9,7 @@ correctly.
 It is the Summer Bachelor Semester Project (BSP2S) of Erikas Kadiša at the University of Luxembourg, July and
 August 2025, supervised by Prof. Franck Leprévost.
 
+**[Classify a file in the browser](https://erikonis.github.io/projects/ai-code-detection/#image-encoding)** ·
 [Report](BSP2S_paper.pdf) ·
 [Project page](https://erikonis.github.io/projects/ai-code-detection/) ·
 [Dataset](https://huggingface.co/datasets/erikonis/BSP2S-dataset) ·
@@ -68,6 +69,10 @@ Each range covers DenseNet-121, ResNet-50 and VGG-16.
 
 ## Classify a file
 
+The [project page](https://erikonis.github.io/projects/ai-code-detection/#image-encoding) runs the DenseNet-121 for raw files
+in the browser, for files up to 2.9 kB. Its smaller copy comes from
+[`work_tools/browser/export_dn121.py`](work_tools/browser/export_dn121.py). For files of any size:
+
 Needs the first group of packages in [`requirements.txt`](requirements.txt), and a DenseNet-121 network from
 [Hugging Face](https://huggingface.co/erikonis/BSP2S-models). A processor is sufficient. The other packages are for
 training, evaluation, and the creation of the dataset.
@@ -98,6 +103,7 @@ python -m unittest discover -s tests -v
 | `work_tools/code_extraction/` | Generation of the AI files, extraction of the HumanEval files |
 | `work_tools/utility_codes/` | Conversion to images, preprocessing, division of the dataset, analysis |
 | `work_tools/training/` | Training, fine-tuning, training from scratch and with several classes |
+| `work_tools/browser/` | Conversion of a network for the browser, and comparison with the original |
 | `work_tools/evaluation/` | Classification of single files, tests of the networks, search for duplicates |
 | `tests/` | Test of the conversion from code to image |
 
