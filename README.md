@@ -71,9 +71,9 @@ Each range covers DenseNet-121, ResNet-50 and VGG-16.
 
 The [project page](https://erikonis.github.io/projects/ai-code-detection/#image-encoding) runs the DenseNet-121 for raw files
 in the browser, for files up to 2.9 kB. Its smaller copy comes from
-[`work_tools/browser/export_dn121.py`](work_tools/browser/export_dn121.py). For files of any size:
+[`work_tools/browser/export_dn121.py`](work_tools/browser/export_dn121.py).
 
-Needs the first group of packages in [`requirements.txt`](requirements.txt), and a DenseNet-121 network from
+The program below classifies files of any size. It needs the first group of packages in [`requirements.txt`](requirements.txt), and a DenseNet-121 network from
 [Hugging Face](https://huggingface.co/erikonis/BSP2S-models). A processor is sufficient. The other packages are for
 training, evaluation, and the creation of the dataset.
 
