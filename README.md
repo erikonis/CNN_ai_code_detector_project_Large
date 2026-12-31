@@ -11,9 +11,9 @@ of Luxembourg. Also the subject of the Summer Bachelor Semester Project BSP2S, J
 Prof. Franck Leprévost. The group has [a repository of its own](https://gitlab.com/uniluxembourg/fstm/dcs/mos/icod-c/icod-c)
 with a trained network and an application.
 
-**[Classify a file in the browser](https://erikonis.github.io/projects/ai-code-detection/#image-encoding)** ·
+**[Classify a file in the browser](https://ekadisa.com/projects/ai-code-detection/#image-encoding)** ·
 [Report](BSP2S_paper.pdf) ·
-[Project page](https://erikonis.github.io/projects/ai-code-detection/) ·
+[Project page](https://ekadisa.com/projects/ai-code-detection/) ·
 [Dataset](https://huggingface.co/datasets/erikonis/BSP2S-dataset) ·
 [Trained networks](https://huggingface.co/erikonis/BSP2S-models)
 
@@ -71,7 +71,7 @@ Each range covers DenseNet-121, ResNet-50 and VGG-16.
 
 ## Classify a file
 
-The [project page](https://erikonis.github.io/projects/ai-code-detection/#image-encoding) runs the DenseNet-121 for raw files
+The [project page](https://ekadisa.com/projects/ai-code-detection/#image-encoding) runs the DenseNet-121 for raw files
 in the browser, for files up to 2.9 kB. Its smaller copy comes from
 [`work_tools/browser/export_dn121.py`](work_tools/browser/export_dn121.py).
 
